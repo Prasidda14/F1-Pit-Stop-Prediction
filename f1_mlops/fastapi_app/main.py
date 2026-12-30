@@ -13,6 +13,7 @@ Drift summary is included in /metrics.
 """
 
 import os
+from urllib.parse import quote
 import pickle
 import logging
 import time
@@ -43,7 +44,7 @@ ARTIFACTS_DIR  = os.getenv("ARTIFACTS_DIR", "/home/prasidda/f1_pitstop_pipeline/
 
 DB_URL = (
     f"mysql+pymysql://{os.getenv('MARIADB_USER','student')}:"
-    f"{os.getenv('MARIADB_PASSWORD','F1pass1234567890')}@"
+    f"{quote(os.environ['MARIADB_PASSWORD'], safe='')}@"
     f"{os.getenv('MARIADB_HOST','127.0.0.1')}:"
     f"{os.getenv('MARIADB_PORT','3306')}/"
     f"{os.getenv('MARIADB_DATABASE','F1_PitStop')}?charset=utf8mb4"

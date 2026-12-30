@@ -4,6 +4,7 @@ Provides SQLAlchemy engine and raw PyMySQL connection to MariaDB.
 """
 
 import os
+from urllib.parse import quote
 import pymysql
 from sqlalchemy import create_engine, text
 from dotenv import load_dotenv
@@ -16,13 +17,13 @@ def get_engine():
     Return SQLAlchemy engine for MariaDB.
     """
     user = os.getenv("MARIADB_USER", "student")
-    password = os.getenv("MARIADB_PASSWORD", "F1pass1234567890")
+    password = os.environ['MARIADB_PASSWORD']
     host = os.getenv("MARIADB_HOST", "127.0.0.1")
     port = int(os.getenv("MARIADB_PORT", 3306))
     database = os.getenv("MARIADB_DATABASE", "F1_PitStop")
 
     url = (
-        f"mysql+pymysql://{user}:{password}"
+        f"mysql+pymysql://{user}:{quote(password, safe='')}"
         f"@{host}:{port}/{database}?charset=utf8mb4"
     )
 
@@ -42,7 +43,7 @@ def get_connection():
         host=os.getenv("MARIADB_HOST", "127.0.0.1"),
         port=int(os.getenv("MARIADB_PORT", 3306)),
         user=os.getenv("MARIADB_USER", "student"),
-        password=os.getenv("MARIADB_PASSWORD", "F1pass1234567890"),
+        password=os.environ['MARIADB_PASSWORD'],
         database=os.getenv("MARIADB_DATABASE", "F1_PitStop"),
         charset="utf8mb4",
         cursorclass=pymysql.cursors.DictCursor,

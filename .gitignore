@@ -34,3 +34,11 @@ Thumbs.db
 
 # Conda
 envs/
+# Local credentials and runtime state
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.pid
+airflow.cfg
